@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ellis HVAC - Sarah AI</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
+body{background:#0a0a0a;color:#fff}
+.topbar{background:#d4af37;color:#000;text-align:center;padding:8px;font-weight:900;font-size:13px}
+header{background:#000;padding:16px 20px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:100;border-bottom:3px solid #d4af37;flex-wrap:wrap;gap:10px}
+.logo{font-size:26px;font-weight:900;color:#d4af37}.logo span{color:#fff;font-size:13px;display:block;letter-spacing:2px}
+.btnGold{background:#d4af37;color:#000;padding:12px 18px;border-radius:999px;font-weight:900;border:2px solid #fff;box-shadow:0 0 18px #d4af37;display:inline-block;margin:5px}
+.btnBlack{background:#000;color:#d4af37;padding:12px 18px;border-radius:999px;font-weight:900;border:2px solid #d4af37;display:inline-block;margin:5px}
+.btnWhite{background:#fff;color:#000;padding:12px 18px;border-radius:999px;font-weight:900;display:inline-block;margin:5px}
+.hero{padding:50px 20px;text-align:center}
+.hero h1{font-size:42px;line-height:1.1}.hero h1 span{color:#d4af37}
+.hero p{margin:16px auto;max-width:600px;color:#ccc;font-size:17px;line-height:1.6}
+.section{padding:40px 20px;max-width:1000px;margin:auto}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+.card{background:#151515;border:1px solid #333;border-radius:18px;padding:20px}
+.card h3{color:#d4af37;margin-bottom:8px}.card p{color:#ccc;font-size:14px;line-height:1.6}
+.price{font-size:28px;font-weight:900;margin:10px 0}
+.formBox{background:#151515;border:2px solid #d4af37;border-radius:20px;padding:24px}
+input,select,textarea{width:100%;padding:12px;border-radius:12px;border:1px solid #444;background:#000;color:#fff;margin-bottom:12px}
+footer{background:#000;border-top:3px solid #d4af37;padding:30px 20px;text-align:center;color:#aaa;font-size:13px;line-height:1.8}
+#sarahPopup{display:none;position:fixed;bottom:20px;right:20px;width:360px;max-width:calc(100% - 40px);background:#fff;color:#000;border-radius:20px;border:3px solid #d4af37;z-index:99999;overflow:hidden}
+#voiceBar{display:none;position:fixed;bottom:20px;left:20px;right:20px;max-width:500px;margin:auto;background:#000;color:#fff;border:3px solid #d4af37;border-radius:20px;padding:16px;z-index:99999;text-align:center}
+#crmBox{display:none;background:#111;border:2px solid #d4af37;border-radius:16px;padding:16px;margin-top:16px;color:#fff}
+</style>
+</head>
+<body>
+<div class="topbar">⭐ RATED 4.9 | LICENSED & INSURED | 24/7 EMERGENCY | ELLIS HVAC</div>
+<header><div class="logo">ELLIS HVAC<span>HEATING • COOLING • EMERGENCY</span></div><div><a class="btnGold" href="tel:+14754228054">📞 CALL SARAH AI</a><a class="btnBlack" href="#" onclick="openSarahChat();return false;">💬 TEXT CHAT</a><a class="btnBlack" href="#" onclick="openSarahVoice();return false;">🎙️ VOICE CHAT</a></div></header>
+<div class="hero"><h1>Fast, Honest HVAC<br><span>With Sarah AI 24/7</span></h1><p>Sarah is your AI receptionist from Ellis HVAC on Vapi. She answers calls, chats, gives pricing in dollars, books appointments, and sends emergency help fast.</p><div><a class="btnGold" href="tel:+14754228054">📞 CALL SARAH AI - (475) 422-8054</a><a class="btnWhite" href="#" onclick="openSarahChat();return false;">💬 AI TEXT CHAT</a><a class="btnBlack" href="#" onclick="openSarahVoice();return false;">🎙️ AI VOICE CHAT</a></div><p style="margin-top:14px;font-size:13px">Vapi AI Voice + Text | Monday - Saturday 8am - 8pm | Emergency 24/7</p></div>
+<div class="section"><h2>What Sarah Can Do <span style="color:#d4af37">For You</span></h2><div class="grid"><div class="card"><h3>1. 🎙️ AI Voice Call</h3><p>Sarah picks call and talks like real receptionist on Vapi. She asks name, service, books you.</p></div><div class="card"><h3>2. 💬 AI Text Chat</h3><p>Chat with Sarah here on website. Get pricing, booking, answers instantly.</p></div><div class="card"><h3>3. 📅 Smart Booking</h3><p>Sarah books your appointment and confirms date and time. No double booking.</p></div><div class="card"><h3>4. 💲 Instant Pricing</h3><p>Ask Sarah for price. Clear pricing in dollars, no hidden charges.</p></div><div class="card"><h3>5. 🚨 Emergency 24/7</h3><p>Emergency? Sarah dispatches help fast, day or night, for $149.</p></div><div class="card"><h3>6. 📞 Missed Call Back</h3><p>Missed a call? Sarah calls back and texts you automatically.</p></div><div class="card"><h3>7. 🔁 Follow Up</h3><p>Sarah follows up after service to make sure you are happy.</p></div><div class="card"><h3>8. ⭐ Review Request</h3><p>After good service, Sarah asks for a 5-star review.</p></div><div class="card"><h3>9. 🧾 Quote + Invoice</h3><p>Sarah sends quote and invoice by text and email.</p></div><div class="card"><h3>10. 🗂️ CRM + Google Sheet</h3><p>Every call, chat, booking saved in CRM + Google Sheet ELLIS HVAC LEADS. Nothing lost.</p></div></div></div>
+<div class="section"><h2>Clear Pricing <span style="color:#d4af37">In Dollars</span></h2><div class="grid"><div class="card"><h3>❄️ AC Repair</h3><div class="price">$89 - $150</div><p>Diagnosis Included, Same Day Fix, 90 Day Warranty</p><br><a class="btnGold" href="#" onclick="openSarahChat();return false;">Ask Sarah</a></div><div class="card"><h3>🔥 Heating Repair</h3><div class="price">$99 - $180</div><p>Furnace + Heat Pump, Safety Check, Same Day</p><br><a class="btnGold" href="#" onclick="openSarahChat();return false;">Ask Sarah</a></div><div class="card"><h3>🛠️ Tune-Up</h3><div class="price">$79</div><p>Full Check, Filter + Clean, Prevents Breakdown</p><br><a class="btnGold" href="#" onclick="openSarahChat();return false;">Ask Sarah</a></div><div class="card"><h3>🚨 Emergency 24/7</h3><div class="price">$149</div><p>24/7 Dispatch, Priority Technician</p><br><a class="btnGold" href="tel:+14754228054">Call Now</a></div></div></div>
+<div class="section"><div class="formBox"><h2>Book With Sarah</h2><p style="color:#bbb;margin-bottom:16px">Fill this, Sarah will confirm and save to CRM + Google Sheet.</p><label>Your Name</label><input id="bkName" placeholder="e.g. John Smith"><label>Phone Number</label><input id="bkPhone" placeholder="e.g. (475) 422-8054"><label>Service Needed</label><select id="bkService"><option>AC Repair - $89-$150</option><option>Heating Repair - $99-$180</option><option>Maintenance Tune-Up - $79</option><option>Emergency 24/7 - $149</option><option>New Installation - Ask Sarah</option></select><label>Message for Sarah</label><textarea id="bkMsg" placeholder="Tell Sarah what is wrong..."></textarea><a class="btnGold" href="#" onclick="bookNow();return false;" style="width:100%;text-align:center">📅 BOOK WITH SARAH</a><p id="bookResult" style="margin-top:12px;color:#d4af37;font-weight:700"></p><a class="btnBlack" href="#" onclick="showCRM();return false;" style="width:100%;text-align:center">🗂️ VIEW MY CRM LEADS</a><div id="crmBox"></div></div></div>
+<footer><b style="color:#d4af37;font-size:18px">ELLIS HVAC</b><br>📞 Vapi AI Sarah: (475) 422-8054 | 💬 Text Chat + 🎙️ Voice Chat<br>Monday - Saturday 8am - 8pm | Emergency 24/7<br>© 2026 Ellis HVAC. Powered by Sarah AI on Vapi.<br><br><a class="btnGold" href="tel:+14754228054">📞 CALL SARAH AI</a><a class="btnBlack" href="#" onclick="openSarahChat();return false;">💬 TEXT CHAT</a><a class="btnBlack" href="#" onclick="openSarahVoice();return false;">🎙️ VOICE CHAT</a></footer>
+<div id="sarahPopup"><div style="background:#000;color:#d4af37;padding:14px;font-weight:900;display:flex;justify-content:space-between"><span>💬 Sarah - Ellis HVAC AI (Vapi)</span><span onclick="closeSarahChat()" style="cursor:pointer;color:#fff;font-size:20px">✕</span></div><div id="sarahBody" style="padding:14px;height:280px;overflow:auto;font-size:14px;line-height:1.6"><b>Sarah:</b> Hi, I am Sarah from Ellis HVAC on Vapi. I am online now. Ask me about pricing, booking, or emergency.<br><br></div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #ddd;background:#fff"><input id="sarahInput" placeholder="Type to Sarah..." style="flex:1"><button onclick="sarahSend()" style="background:#d4af37;border:none;padding:10px 16px;border-radius:999px;font-weight:900">Send</button></div><div style="padding:8px;background:#fff3cd;font-size:12px;text-align:center">Want voice? <a href="tel:+14754228054" style="font-weight:900;color:#000">Tap to CALL SARAH AI on Vapi</a></div></div>
+<div id="voiceBar"><div style="font-size:22px;font-weight:900;color:#d4af37">🎙️ SARAH AI VOICE CHAT</div><p style="margin:8px 0;color:#ccc;font-size:14px">Tap CALL to talk to Sarah by voice on Vapi. She will answer (475) 422-8054 and speak to you.</p><a class="btnGold" href="tel:+14754228054">📞 START VOICE CALL - SARAH AI</a><br><br><a href="#" onclick="closeSarahVoice();return false;" style="color:#fff;font-size:13px">Close ✕</a></div>
+<script>
+var GOOGLE_SHEET_URL = "";
+function openSarahChat(){document.getElementById('sarahPopup').style.display='block';document.getElementById('voiceBar').style.display='none';}
+function closeSarahChat(){document.getElementById('sarahPopup').style.display='none';}
+function openSarahVoice(){document.getElementById('voiceBar').style.display='block';document.getElementById('sarahPopup').style.display='none';}
+function closeSarahVoice(){document.getElementById('voiceBar').style.display='none';}
+function sarahSend(){var inp=document.getElementById('sarahInput');var body=document.getElementById('sarahBody');if(!inp.value) return;var t=inp.value;body.innerHTML+='<br><b>You:</b> '+t+'<br>';var q=t.toLowerCase();var r="Thank you. I am Sarah on Vapi. Tell me your name and service, or call my Vapi line (475) 422-8054 and I will confirm.";if(q.includes('price')||q.includes('cost')||q.includes('quote')) r="Pricing: AC $89-$150, Heating $99-$180, Tune-Up $79, Emergency $14
+9. Which do you need?";if(q.includes('book')||q.includes('appointment')) r="Great! Tell me your name, phone, day and time, and I will book you.";if(q.includes('emergency')||q.includes('urgent')) r="Emergency 24/7 for $149. Call my Vapi line NOW (475) 422-8054, I will dispatch fast.";if(q.includes('hour')||q.includes('open')) r="Open Monday - Saturday 8am - 8pm. Emergency 24/7. I am online now.";if(q.includes('voice')||q.includes('call')||q.includes('talk')) r="To talk by voice, tap CALL SARAH AI above. It calls my Vapi number and I will speak to you.";body.innerHTML+='<b>Sarah:</b> '+r+'<br><br>';inp.value='';body.scrollTop=body.scrollHeight;}
+document.getElementById('sarahInput').addEventListener('keydown',function(e){if(e.key==='Enter') sarahSend();});
+function saveToCRM(name, phone, service, message){
+  var leads = JSON.parse(localStorage.getItem('ellis_leads') || '[]');
+  leads.push({name: name, phone: phone, service: service, message: message, date: new Date().toString()});
+  localStorage.setItem('ellis_leads', JSON.stringify(leads));
+  return leads.length;
+}
+function showCRM(){
+  var leads = JSON.parse(localStorage.getItem('ellis_leads') || '[]');
+  var box = document.getElementById('crmBox');
+  box.style.display='block';
+  if(leads.length===0){box.innerHTML='<b>CRM Leads (0)</b><br>No leads yet. Book one to see it here.';return;}
+  var html='<b>CRM Leads ('+leads.length+')</b><br><br>';
+  leads.forEach(function(l,i){html+='<div style="border-bottom:1px solid #333;padding:8px 0">'+(i+1)+'. <b>'+l.name+'</b> - '+l.phone+' - '+l.service+'<br><span style="color:#aaa;font-size:12px">'+l.date+'</span></div>';});
+  box.innerHTML=html;
+}
+function bookNow(){
+  var n=document.getElementById('bkName').value;
+  var p=document.getElementById('bkPhone').value;
+  var s=document.getElementById('bkService').value;
+  var m=document.getElementById('bkMsg').value;
+  if(!n||!p){document.getElementById('bookResult').innerText='Please enter your name and phone.';return;}
+  var total = saveToCRM(n,p,s,m);
+  document.getElementById('bookResult').innerText='Thank you '+n+'! Sarah got your booking for '+s+'. Saved to CRM! Total leads: '+total+'. Sarah will contact you at '+p+'.';
+  if(GOOGLE_SHEET_URL){fetch(GOOGLE_SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:n,phone:p,service:s,message:m,email:'',source:'Ellis HVAC Website - Sarah AI'})});}
+  openSarahChat();
+  document.getElementById('sarahBody').innerHTML+='<br><b>Sarah:</b> Hi '+n+', I got your booking for '+s+'. Saved to CRM. I will confirm you at '+p+'. Thank you!<br><br>';
+}
+</script>
+</body>
+</html>
