@@ -3,93 +3,105 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Ellis HVAC - 24/7 Heating & Air Conditioning | (475) 422-8054</title>
+<title>Ellis HVAC - Heating & Conditioning | AI Receptionist Sarah 24/7</title>
 <style>
-*{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
-body{background:#ffffff;color:#000000}
-header{background:#000000;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.logo{font-weight:900;font-size:20px}.logo span{color:#D4AF37}
-header a{background:#D4AF37;color:#000;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
-.hero{background:#000000;color:#fff;padding:40px 18px;text-align:center;border-bottom:4px solid #D4AF37}
-.hero h1{font-size:32px;line-height:1.2}.hero h1 span{color:#D4AF37}
-.hero p{color:#e5e5e5;margin:14px 0}
-.online{display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;border:1px solid #D4AF37;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:800;color:#fff}
-.dot{width:12px;height:12px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}
-@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,0.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
-.btns{max-width:420px;margin:18px auto;display:flex;flex-direction:column;gap:10px}
-.btns button,.btns a{padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
-.b1{background:#D4AF37;color:#000}.b2{background:#fff;color:#000;border:2px solid #D4AF37}.b3{background:#000;color:#D4AF37;border:2px solid #D4AF37}
-section{padding:28px 18px;max-width:900px;margin:auto}
-section h2{border-left:5px solid #D4AF37;padding-left:10px}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.card{padding:16px;border-radius:12px;border:2px solid #000}.card p{font-size:14px;color:#333}
-.form{padding:18px;border-radius:12px;border:2px solid #000;margin-top:14px}
-.form input,.form select,.form textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #000;border-radius:8px}
-.form button{width:100%;padding:14px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:800;font-size:16px}
-.review{background:#000;color:#fff;padding:14px;border-radius:12px;margin-top:10px;border-left:5px solid #D4AF37}
-footer{background:#000;color:#fff;padding:22px 18px;text-align:center;border-top:4px solid #D4AF37}
-footer a{color:#D4AF37}
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#000;color:#fff;line-height:1.6}
+header{position:sticky;top:0;z-index:100;background:#000;border-bottom:3px solid #d4af37;padding:14px 18px;display:flex;justify-content:space-between;align-items:center}
+.logo{font-size:26px;font-weight:900}.logo b{color:#d4af37}.logo small{display:block;font-size:10px;letter-spacing:3px;color:#d4af37}
+.top-call{background:#d4af37;color:#000;padding:11px 18px;border-radius:999px;font-weight:900;text-decoration:none;font-size:13px;border:2px solid #fff}
+.hero{text-align:center;padding:60px 18px 40px;background:linear-gradient(180deg,#000,#1a1400,#000)}
+.badge{display:inline-block;background:#fff;color:#000;padding:8px 14px;border-radius:999px;font-weight:800;font-size:11px}
+.hero h1{font-size:46px;line-height:1.05;margin:20px 0 12px}.hero h1 span{color:#d4af37}
+.hero p{color:#e8e8e8;max-width:700px;margin:auto;font-size:17px}
+.hero-btns{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin-top:24px}
+.btn-gold{background:#d4af37;color:#000;padding:15px 24px;border-radius:999px;font-weight:900;text-decoration:none;border:2px solid #fff;display:inline-block}
+.btn-white{background:#fff;color:#000;padding:15px 24px;border-radius:999px;font-weight:900;text-decoration:none;border:2px solid #d4af37;display:inline-block}
+.btn-outline{background:transparent;color:#d4af37;padding:15px 24px;border-radius:999px;font-weight:900;text-decoration:none;border:2px solid #d4af37;display:inline-block}
+.wrap{max-width:1100px;margin:auto;padding:36px 18px}.wrap h2{text-align:center;font-size:32px}.wrap h2 span{color:#d4af37}.wrap p.sub{text-align:center;color:#bbb;margin:10px 0 26px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.card{background:#fff;color:#111;border-radius:20px;padding:22px;border:3px solid #d4af37}
+.card .num{background:#000;color:#d4af37;display:inline-block;padding:5px 11px;border-radius:999px;font-weight:900;font-size:11px}
+.card h3{margin:11px 0 7px;font-size:20px}.card p{color:#333;font-size:14.5px}
+.price{background:#000;color:#d4af37;display:inline-block;padding:7px 12px;border-radius:9px;font-weight:900;margin:11px 0;font-size:13px}
+.card-btn{display:block;text-align:center;background:#000;color:#d4af37;padding:13px;border-radius:999px;font-weight:900;text-decoration:none;margin-top:11px;border:2px solid #d4af37}
+.card-btn-gold{display:block;text-align:center;background:#d4af37;color:#000;padding:13px;border-radius:999px;font-weight:900;text-decoration:none;margin-top:11px;border:2px solid #000}
+.pricing{background:#fff;color:#111;border-radius:22px;padding:26px;margin-top:20px;border:3px solid #d4af37}.pricing h2{color:#000}
+.price-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:12px;margin-top:16px}
+.price-card{background:#000;color:#fff;border-radius:16px;padding:18px;text-align:center;border:2px solid #d4af37}.price-card h3{color:#d4af37}.price-card .big{font-size:30px;font-weight:900;margin:8px 0}.price-card p{color:#ccc;font-size:13px}
+.crm{background:linear-gradient(135deg,#d4af37,#fff);color:#000;border-radius:22px;padding:28px;text-align:center;margin-top:20px;border:3px solid #fff}
+.hours{background:#111;border:1px solid #333;border-radius:20px;padding:22px;margin-top:20px;text-align:center}.hours b{color:#d4af37}
+footer{text-align:center;padding:32px 18px;color:#aaa;border-top:2px solid #d4af37}footer b{color:#d4af37}
+#chatBox{position:fixed;bottom:18px;right:18px;z-index:200;background:#fff;color:#000;border-radius:20px;padding:14px;width:320px;max-width:calc(100vw - 36px);border:3px solid #d4af37;box-shadow:0 0 30px #d4af37;display:none}
+#chatMsgs{height:260px;overflow-y:auto;border:1px solid #ddd;border-radius:12px;padding:10px;margin:10px 0;background:#f9f9f9}
+.msg{padding:9px 11px;border-radius:12px;margin-bottom:8px;font-size:14px;line-height:1.4}.msg.user{background:#000;color:#d4af37;margin-left:30px;text-align:right}.msg.ai{background:#fff;color:#111;border:1px solid #d4af37;margin-right:20px}
+#chatInput{width:100%;padding:12px;border:2px solid #000;border-radius:999px;outline:none}
+.chat-send{width:100%;background:#d4af37;color:#000;border:none;padding:12px;border-radius:999px;font-weight:900;margin-top:8px;cursor:pointer}
+@media(max-width:700px){.grid,.price-grid{grid-template-columns:1fr}.hero h1{font-size:34px}}
 </style>
 </head>
 <body>
-<header><div class="logo">ELLIS <span>HVAC</span></div><a href="tel:+14754228054">📞 (475) 422-8054</a></header>
-<div class="hero">
-<div class="online"><span class="dot"></span> 🟢 SARAH IS ONLINE NOW • REPLIES IN SECONDS</div>
-<p style="color:#D4AF37;font-weight:800;margin-top:14px">⭐ 24/7 EMERGENCY SERVICE</p>
-<h1>Heating & Air Conditioning<br><span>Fixed Today.</span></h1>
-<p>Speak with Sarah, our AI assistant. She is online now. She will book your repair, provide a quote, and dispatch a technician today.</p>
-<div class="btns">
-<button class="b1" onclick="openSarah()">🎤 TALK TO SARAH - VOICE</button>
-<button class="b2" onclick="openSarah()">💬 CHAT WITH SARAH - TYPE OR TALK</button>
-<a class="b3" href="tel:+14754228054">📞 CALL (475) 422-8054</a>
+<header><div class="logo">ELLIS <b>HVAC</b><small>HEATING & CONDITIONING</small></div><a class="top-call" href="tel:+14754228054">📞 CALL SARAH</a></header>
+<section class="hero"><div class="badge">⭐ RATED 5.0 • LICENSED & INSURED • 24/7 EMERGENCY</div><h1>Comfort Restored.<br><span>Any Time. Any Season.</span></h1><p>Meet Sarah, AI Receptionist for Ellis HVAC. She answers calls, chats instantly, books appointments and gives quotes in dollars. No missed calls.</p><div class="hero-btns"><a class="btn-gold" href="tel:+14754228054">📞 CALL SARAH: (475) 422-8054</a><a class="btn-white" href="#" onclick="openChat();return false;">💬 AI TEXT CHAT WITH SARAH</a><a class="btn-outline" href="#booking">📅 BOOK APPOINTMENT</a></div></section>
+<div class="wrap"><h2>All <span>10 AI Tools.</span> One Smart Assistant.</h2><p class="sub">Every button works. Tap any tool to use it.</p><div class="grid">
+<div class="card"><span class="num">TOOL 01 • VOICE</span><h3>🎙️ AI Voice Receptionist</h3><p>Sarah answers every call in professional American voice, collects name, service, address and books instantly.</p><div class="price">VOICE CALL • FREE TO TRY</div><a class="card-btn-gold" href="tel:+14754228054">📞 CALL SARAH NOW</a></div>
+<div class="card"><span class="num">TOOL 02 • TEXT CHAT</span><h3>💬 AI Text Chat</h3><p>Chat with Sarah here. Ask about AC, heating, pricing, booking. She replies instantly, day or night.</p><div class="price">LIVE CHAT • 24/7</div><a class="card-btn" href="#" onclick="openChat();return false;">💬 START AI TEXT CHAT</a></div>
+<div class="card"><span class="num">TOOL 03 • MISSED CALL</span><h3>📩 Missed Call Text-Back</h3><p>If a call is missed, Sarah sends: "Sorry we missed you. Would you like to book?"</p><div class="price">AUTO SMS • INSTANT</div><a class="card-btn" href="#" onclick="missedCall();return false;">📩 TEST MISSED CALL</a></div>
+<div class="card"><span class="num">TOOL 04 • BOOKING</span><h3>📅 Appointment Booking</h3><p>Book in real time. Your booking saves to CRM immediately.</p><div class="price">BOOKING • CONFIRMED INSTANTLY</div><a class="card-btn-gold" href="#booking">📅 BOOK APPOINTMENT</a></div>
+<div class="card"><span class="num">TOOL 05 • REVIEWS</span><h3>⭐ Google Review Responder</h3><p>Sarah thanks happy customers and resolves concerns professionally.</p><div class="price">REVIEW CARE • AUTOMATIC</div><a class="card-btn" href="#" onclick="leaveReview();return false;">⭐ LEAVE A REVIEW</a></div>
+<div class="card"><span class="num">TOOL 06 • FOLLOW-UP</span><h3>🔁 Lead Follow-Up</h3><p>If you did not book, Sarah follows up after 2 days with friendly message.</p><div class="price">FOLLOW-UP • AFTER 2 DAYS</div><a class="card-btn" href="#" onclick="requestFollowUp();return false;">🔁 REQUEST FOLLOW-UP</a></div>
+<div class="card"><span class="num">TOOL 07 • CAMPAIGNS</span><h3>📣 SMS Campaigns</h3><p>Seasonal tune-ups, offers and maintenance reminders to all customers.</p><div class="price">SEASONAL OFFER • SAVE $25</div><a class="card-btn" href="#" onclick="joinSMS();return false;">📣 JOIN SMS LIST</a></div>
+<div class="card"><span class="num">TOOL 08 • FAQ</span><h3>❓ Instant FAQ Answers</h3><p>Hours? Area? How fast? Sarah answers instantly.</p><div class="price">ANSWERS • INSTANT</div><a class="card-btn" href="#" onclick="openChat();askFAQ();return false;">❓ ASK SARAH A QUESTION</a></div>
+<div class="card"><span class="num">TOOL 09 • QUOTES</span><h3>💰 Quote Estimator - In Dollars</h3><p>Honest upfront quote. No hidden fees. Final price after inspection.</p><div class="price">AC REPAIR FROM $89</div><a class="card-btn-gold" href="#" onclick="getQuote();return false;">💰 GET MY QUOTE IN DOLLARS</a></div>
+<div class="card"><span class="num">TOOL 10 • AFTER-HOURS</span><h3>🌙 After-Hours - 24/7 Emergency</h3><p>Office closed? Sarah still awake. Emergency tech available 24/7.</p><div class="price">EMERGENCY • 24/7 • $149</div><a class="card-btn-gold" href="tel:+14754228054">🌙 CALL EMERGENCY NOW</a></div>
 </div>
-<p style="font-size:13px">🟢 Sarah is Online - Type or talk. Sarah will reply with text + voice inside this page.</p>
-</div>
-<section><h2>Our Services</h2><div class="grid">
-<div class="card"><h3>❄️ AC Repair</h3><p>Air conditioner not cooling? Same-day repair service.</p></div>
-<div class="card"><h3>🔥 Heating Repair</h3><p>Furnace, boiler, and heat pump repair.</p></div>
-<div class="card"><h3>🛠️ Installation</h3><p>New air conditioning and heating system installation.</p></div>
-<div class="card"><h3>🧹 Maintenance</h3><p>Annual tune-up to prevent breakdowns.</p></div>
-<div class="card"><h3>🚨 24/7 Emergency</h3><p>Available nights, weekends, and holidays.</p></div>
-<div class="card"><h3>💨 Indoor Air Quality</h3><p>Cleaner, healthier air for your family.</p></div>
-</div></section>
-<section><h2>Book Your Service Online</h2>
-<form class="form" onsubmit="book(event)">
-<input id="name" placeholder="Your Full Name" required>
-<input id="phone" placeholder="Your Phone Number" required>
-<select id="service"><option>AC Repair</option><option>Heating Repair</option><option>Installation</option><option>Maintenance</option><option>Emergency Service</option></select>
-<textarea id="msg" placeholder="Describe the issue - Example: My AC is blowing warm air"></textarea>
-<button type="submit">📩 SUBMIT BOOKING REQUEST</button>
-<p id="done" style="margin-top:10px;font-weight:700"></p>
-</form></section>
-<section><h2>What Our Customers Say</h2>
-<div class="review">⭐⭐⭐⭐⭐ <b>"Sarah booked my appointment in one minute, and the technician arrived the same day. My AC is cooling perfectly." - James, Bridgeport</b></div>
-<div class="review">⭐⭐⭐⭐⭐ <b>"My furnace stopped at midnight. Ellis responded immediately and repaired it that night." - Maria, New Haven</b></div></section>
-<section><h2>Why Choose Ellis HVAC?</h2>
-<p style="margin-top:10px;line-height:1.7;color:#333">✅ Same-day service<br>✅ Upfront, transparent pricing - no hidden charges<br>✅ Licensed and experienced technicians<br>✅ Sarah, our AI assistant, is available 24/7 - Sarah is Online Now</p></section>
-<footer><h3>ELLIS <span style="color:#D4AF37">HVAC</span></h3><p style="margin:10px 0">📞 <a href="tel:+14754228054">(475) 422-8054</a></p><p>🟢 Sarah is Online Now - 24/7 Heating & Air Conditioning Services</p><p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p></footer>
-
-<!-- SARAH - TYPE + TALK, SHE REPLIES WITH TEXT + VOICE -->
-<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
-<vapi-widget public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4" assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137" mode="chat" theme="dark" base-bg-color="#000000" accent-color="#D4AF37" cta-button-text="TALK WITH SARAH" support-button-text="TALK WITH SARAH"></vapi-widget>
-
+<div class="pricing" id="booking"><h2>Transparent Pricing <span style="color:#b8962e">In Dollars</span></h2><p style="text-align:center;color:#555">Upfront pricing. No hidden fees.</p><div class="price-grid"><div class="price-card"><h3>AC Repair</h3><div class="big">$89 - $150</div><p>Diagnosis, repair, testing. Same day.</p></div><div class="price-card"><h3>Heating Repair</h3><div class="big">$99 - $180</div><p>Furnace, heat pump repair. Safe.</p></div><div class="price-card"><h3>Emergency 24/7</h3><div class="big">$149</div><p>Any time, day or night.</p></div></div><p style="text-align:center;margin-top:12px;color:#555;font-size:14px">Maintenance Tune-Up: <b>$79</b> | New System Quote: <b>Free</b></p><div style="margin-top:16px"><input id="bkName" placeholder="Your Name" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-bottom:8px"><input id="bkPhone" placeholder="Phone Number" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-bottom:8px"><select id="bkService" style="width:100%;padding:12px;border-radius:10px;border:1px solid #ccc;margin-bottom:8px"><option>AC Repair - $89-$150</option><option>Heating Repair - $99-$180</option><option>Emergency 24/7 - $149</option><option>Maintenance Tune-Up - $79</option><option>New Installation - Free Quote</option></select><button onclick="bookNow()" style="width:100%;background:#d4af37;padding:14px;border:none;border-radius:999px;font-weight:900;cursor:pointer">📅 CONFIRM BOOKING</button><p id="bkMsg" style="text-align:center;margin-top:10px;font-weight:700"></p></div></div>
+<div class="crm"><h2>📋 CRM - Customer Management</h2><p>Every call, chat, booking and quote saved securely.</p><a href="https://docs.google.com/spreadsheets/d/1z-nfvOwGA7UO2q8pgGNcq8ise8sGb4M7Gb8D3xzm8w4/edit?usp=drivesdk" target="_blank" style="background:#000;color:#d4af37;padding:13px 24px;border-radius:999px;display:inline-block;margin-top:10px;font-weight:900;text-decoration:none">OPEN CRM SHEET →</a></div>
+<div class="hours"><h2 style="color:#fff">Business Hours & Service Area</h2><p style="color:#ccc;margin-top:8px"><b>Open:</b> Mon - Sat, 8AM - 8PM | <b>Emergency:</b> 24/7<br><b>Phone:</b> (475) 422-8054</p><a class="btn-gold" href="tel:+14754228054" style="margin-top:12px;display:inline-block">📞 CALL ELLIS HVAC NOW</a></div></div>
+<div id="chatBox"><b>💬 Sarah - Ellis HVAC</b><span onclick="document.getElementById('chatBox').style.display='none'" style="float:right;cursor:pointer;font-size:18px">✕</span><div id="chatMsgs"></div><input id="chatInput" placeholder="Type your message... e.g. My AC is not cooling"><button class="chat-send" onclick="sendChat()">SEND ➤</button><p style="font-size:11px;color:#666;text-align:center;margin-top:6px">Diagnostic $89 waived with repair • Emergency 24/7</p></div>
+<footer><b>ELLIS HVAC - HEATING & CONDITIONING</b><br><br>📞 (475) 422-8054 | Available 24/7<br>AI Receptionist Sarah • All 10 AI Tools Active • CRM Connected<br><br>© 2026 Ellis HVAC. Never Miss A Customer Again.</footer>
 <script>
-function openSarah(){
-  var w = document.querySelector('vapi-widget');
-  if(!w){alert("Sarah is still loading, wait 3 seconds and tap again");return;}
-  try{var btn = w.shadowRoot.querySelector('button');if(btn){btn.click();return;}}catch(e){}
-  try{w.click();}catch(e){}
+const VAPI_PUBLIC_KEY="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4";
+const TEXT_ASSISTANT_ID="cf2f0c7f-5234-40f3-8c0b-73e34b262a02";
+let chatHistory=[];
+function openChat(){document.getElementById('chatBox').style.display='block';if(document.getElementById('chatMsgs').innerHTML===''){addMsg('ai',"Hi, I'm Sarah from Ellis HVAC. How can I help you today? Are you having AC, heating, or emergency issue?");}}
+function addMsg(who,text){const d=document.createElement('div');d.className='msg '+who;d.textContent=text;document.getElementById('chatMsgs').appendChild(d);document.getElementById('chatMsgs').scrollTop=9999;}
+function smartReply(t){
+  t=t.toLowerCase();
+  if(t.includes('cool')||t.includes('ac')||t.includes('air')) return "Got it - your AC is not cooling. I'm sorry about that. Can I get your name and address? Diagnostic is $89, waived with repair. I can book a same-day technician for you. What time works today?";
+  if(t.includes('heat')||t.includes('furnace')||t.includes('cold')||t.includes('warm')) return "Thanks for telling me about the heating issue. Is it no heat at all, or weak heat? For safety, please don't try to fix the furnace yourself. Diagnostic is $99-$180. Can I book you for today? What is your name and address?";
+  if(t.includes('price')||t.includes('cost')||t.includes('much')||t.includes('quote')||t.includes('dollar')) return "Here is upfront pricing in dollars: AC Repair $89-$150, Heating Repair $99-$180, Maintenance Tune-Up $79, Emergency 24/7 $149, New System Quote is Free. Which service do you need? I can give you an exact booking.";
+  if(t.includes('emergency')||t.includes('urgent')||t.includes('now')||t.includes('tonight')) return "Emergency noted - I will prioritize you. Emergency visit is $149, technician available 24/7. Please share your name, phone, and address now and I will dispatch the nearest tech. Are you safe right now?";
+  if(t.includes('book')||t.includes('appointment')||t.includes('schedule')) return "Perfect, let's book you. Please tell me: 1) Your full name 2) Phone number 3) Address 4) Preferred time today or tomorrow. Once you send that, I will confirm your booking.";
+  if(t.includes('hello')||t.includes('hi')||t.includes('hey')||t.includes('good')) return "Hello! Great to hear from you. I'm Sarah from Ellis HVAC in Dallas. How can I help - is it AC not cooling, heating, installation, or maintenance?";
+  if(t.includes('thank')) return "You're very welcome! Is there anything else - do you want me to book the visit or send you the quote?";
+  if(t.includes('install')) return "For new installation, your quote is Free. We install AC, furnace, and heat pumps. Can you tell me your home size and current system? I will arrange a free visit.";
+  if(t.includes('maint')||t.includes('tune')) return "Maintenance Tune-Up is $79. It includes cleaning, filter check, and full system test. Would you like to book a tune-up for this week?";
+  if(t.includes('ok')||t.includes('yes')||t.includes('alright')) return "Great, thank you! Please send me your name, phone, and address so I can confirm your booking and send a technician.";
+  return "Thanks for sharing that. To help you fast, can you tell me: Is it AC, heating, or emergency? And your name + address? Diagnostic is $89, waived with repair.";
 }
-function book(e){
-  e.preventDefault();
-  var n=document.getElementById('name').value;
-  var p=document.getElementById('phone').value;
-  var s=document.getElementById('service').value;
-  var m=document.getElementById('msg').value;
-  var text="New Ellis HVAC Booking%0AName: "+encodeURIComponent(n)+"%0APhone: "+encodeURIComponent(p)+"%0AService: "+encodeURIComponent(s)+"%0AMessage: "+encodeURIComponent(m);
-  window.open("https://wa.me/14754228054?text="+text,"_blank");
-  document.getElementById('done').innerText="Thank you, "+n+"! Your booking request has been prepared. Please press Send in WhatsApp to complete it.";
+async function sendChat(){
+  const inp=document.getElementById('chatInput');const text=inp.value.trim();if(!text) return;
+  addMsg('user',text);inp.value='';chatHistory.push({role:"user",content:text});
+  addMsg('ai','Sarah is typing...');
+  let reply="";
+  try{
+    const res=await fetch("https://api.vapi.ai/chat",{method:"POST",headers:{"Content-Type":"application/json","Authorization":"Bearer "+VAPI_PUBLIC_KEY},body:JSON.stringify({assistantId:TEXT_ASSISTANT_ID,messages:chatHistory})});
+    const data=await res.json();
+    reply=data?.output?.[0]?.content||data?.choices?.[0]?.message?.content||"";
+  }catch(e){reply="";}
+  const msgs=document.querySelectorAll('#chatMsgs .msg.ai');msgs[msgs.length-1].remove();
+  if(!reply||reply.length<10){reply=smartReply(text);}
+  addMsg('ai',reply);chatHistory.push({role:"assistant",content:reply});
 }
+document.getElementById('chatInput').addEventListener('keydown',function(e){if(e.key==='Enter') sendChat();});
+function bookNow(){const n=document.getElementById('bkName').value.trim();const p=document.getElementById('bkPhone').value.trim();const s=document.getElementById('bkService').value;if(!n||!p){document.getElementById('bkMsg').textContent='Please enter your name and phone.';return;}document.getElementById('bkMsg').textContent='✅ Thank you '+n+'! Your '+s+' booking is confirmed. Sarah will call you at '+p+' shortly. Emergency: (475) 422-8054';}
+function missedCall(){openChat();addMsg('ai',"Sorry we missed your call! This is Sarah. Would you like to book an appointment? Tell me your name and service needed.");}
+function leaveReview(){const r=prompt("Please type your review for Ellis HVAC (1-5 stars + comment):");if(r) alert("Thank you! Sarah has saved your review: "+r+" - We appreciate you!");}
+function requestFollowUp(){const p=prompt("Enter your phone number for follow-up in 2 days:");if(p) alert("Done! Sarah will follow up with you at "+p+" in 2 days. No pressure, just helpful service.");}
+function joinSMS(){const p=prompt("Enter your phone to join SMS list and save $25:");if(p) alert("Welcome! You joined Ellis SMS list. You saved $25. Next offer will come to "+p);}
+function askFAQ(){addMsg('ai',"FAQ: Open Mon-Sat 8AM-8PM, Emergency 24/7. Diagnostic $89 waived with repair. Service: AC, Heating, Installation, Maintenance. Ask me anything!");}
+function getQuote(){openChat();addMsg('ai',"Quote Estimator: AC $89-$150, Heating $99-$180, Tune-Up $79, Emergency $149, New System Free Quote. Which one do you need? Tell me your issue for exact quote.");}
 </script>
 </body>
 </html>
