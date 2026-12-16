@@ -75,8 +75,67 @@ function bookNow(){
   openSarahChat();
   document.getElementById('sarahBody').innerHTML+='<br><b>Sarah:</b> Hi '+n+', I got your booking for '+s+'. Saved to CRM. I will confirm you at '+p+'. Thank you!<br><br>';
 }
-</script>
-  <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
-<vapi-widget public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4" assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137" mode="hybrid" first-message-mode="assistant-waits-for-user</vapi-widget>
-</body>
-</html>
+<!-- ===== ELLIS AI - VOICE + TEXT CHAT - STRUCTURED ===== -->
+<style>
+  .ellis-ai-wrap {
+    position: fixed;
+    bottom: 20px;
+    right: 20px;
+    z-index: 9999;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    align-items: flex-end;
+  }
+  .ellis-ai-btn {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 20px;
+    border-radius: 50px;
+    border: none;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+    color: #fff;
+  }
+  .ellis-voice-btn { background: #000000; }
+  .ellis-chat-btn { background: #14B8A6; }
+</style>
+
+<div class="ellis-ai-wrap">
+  <!-- VOICE CHAT BUTTON -->
+  <button class="ellis-ai-btn ellis-voice-btn" onclick="document.querySelector('#ellis-voice-widget').shadowRoot.querySelector('button').click()">
+    🎙️ Voice Chat with Sarah
+  </button>
+
+  <!-- TEXT CHAT BUTTON -->
+  <button class="ellis-ai-btn ellis-chat-btn" onclick="document.querySelector('#ellis-chat-widget').shadowRoot.querySelector('button').click()">
+    💬 Text Chat with Sarah
+  </button>
+</div>
+
+<!-- VOICE WIDGET - VOICE ONLY -->
+<vapi-widget id="ellis-voice-widget"
+  public-key="PUT YOUR FULL c4fd6a50... KEY HERE"
+  assistant-id="c9a9e1eb-3a6e-49a2-bdbb-e5f2abedc2f1"
+  mode="voice"
+  title="TALK WITH AI - VOICE"
+  size="compact"
+  position="bottom-right"
+></vapi-widget>
+
+<!-- TEXT CHAT WIDGET - CHAT ONLY -->
+<vapi-widget id="ellis-chat-widget"
+  public-key="PUT YOUR FULL c4fd6a50... KEY HERE"
+  assistant-id="c9a9e1eb-3a6e-49a2-bdbb-e5f2abedc2f1"
+  mode="chat"
+  title="CHAT WITH AI - TEXT"
+  chat-first-message="Hey, how can I help you today?"
+  chat-placeholder="Type your message..."
+  size="compact"
+  position="bottom-right"
+></vapi-widget>
+<!-- ===== END ELLIS AI ===== -->
+  
