@@ -40,14 +40,13 @@ footer{background:#000;border-top:3px solid #d4af37;padding:30px 20px;text-align
 <div id="sarahPopup"><div style="background:#000;color:#d4af37;padding:14px;font-weight:900;display:flex;justify-content:space-between"><span>💬 Sarah - Ellis HVAC AI (Vapi)</span><span onclick="closeSarahChat()" style="cursor:pointer;color:#fff;font-size:20px">✕</span></div><div id="sarahBody" style="padding:14px;height:280px;overflow:auto;font-size:14px;line-height:1.6"><b>Sarah:</b> Hi, I am Sarah from Ellis HVAC on Vapi. I am online now. Ask me about pricing, booking, or emergency.<br><br></div><div style="display:flex;gap:8px;padding:10px;border-top:1px solid #ddd;background:#fff"><input id="sarahInput" placeholder="Type to Sarah..." style="flex:1"><button onclick="sarahSend()" style="background:#d4af37;border:none;padding:10px 16px;border-radius:999px;font-weight:900">Send</button></div><div style="padding:8px;background:#fff3cd;font-size:12px;text-align:center">Want voice? <a href="tel:+14754228054" style="font-weight:900;color:#000">Tap to CALL SARAH AI on Vapi</a></div></div>
 <div id="voiceBar"><div style="font-size:22px;font-weight:900;color:#d4af37">🎙️ SARAH AI VOICE CHAT</div><p style="margin:8px 0;color:#ccc;font-size:14px">Tap CALL to talk to Sarah by voice on Vapi. She will answer (475) 422-8054 and speak to you.</p><a class="btnGold" href="tel:+14754228054">📞 START VOICE CALL - SARAH AI</a><br><br><a href="#" onclick="closeSarahVoice();return false;" style="color:#fff;font-size:13px">Close ✕</a></div>
 <script>
+  <script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js"></script>
 var GOOGLE_SHEET_URL = "";
-function openSarahChat(){document.getElementById('sarahPopup').style.display='block';document.getElementById('voiceBar').style.display='none';}
-function closeSarahChat(){document.getElementById('sarahPopup').style.display='none';}
-function openSarahVoice(){document.getElementById('voiceBar').style.display='block';document.getElementById('sarahPopup').style.display='none';}
-function closeSarahVoice(){document.getElementById('voiceBar').style.display='none';}
-function sarahSend(){var inp=document.getElementById('sarahInput');var body=document.getElementById('sarahBody');if(!inp.value) return;var t=inp.value;body.innerHTML+='<br><b>You:</b> '+t+'<br>';var q=t.toLowerCase();var r="Thank you. I am Sarah on Vapi. Tell me your name and service, or call my Vapi line (475) 422-8054 and I will confirm.";if(q.includes('price')||q.includes('cost')||q.includes('quote')) r="Pricing: AC $89-$150, Heating $99-$180, Tune-Up $79, Emergency $14
-9. Which do you need?";if(q.includes('book')||q.includes('appointment')) r="Great! Tell me your name, phone, day and time, and I will book you.";if(q.includes('emergency')||q.includes('urgent')) r="Emergency 24/7 for $149. Call my Vapi line NOW (475) 422-8054, I will dispatch fast.";if(q.includes('hour')||q.includes('open')) r="Open Monday - Saturday 8am - 8pm. Emergency 24/7. I am online now.";if(q.includes('voice')||q.includes('call')||q.includes('talk')) r="To talk by voice, tap CALL SARAH AI above. It calls my Vapi number and I will speak to you.";body.innerHTML+='<b>Sarah:</b> '+r+'<br><br>';inp.value='';body.scrollTop=body.scrollHeight;}
-document.getElementById('sarahInput').addEventListener('keydown',function(e){if(e.key==='Enter') sarahSend();});
+const vapi = new Vapi("c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4");
+const ASSISTANT_ID = "2c8f03d0-f774-4033-ad52-f9d9904f6137";
+function openSarahVoice(){ vapi.start(ASSISTANT_ID); }
+function openSarahChat(){ vapi.start(ASSISTANT_ID); }
+function closeSarah(){ try{ vapi.stop(); }catch(e){} }
 function saveToCRM(name, phone, service, message){
   var leads = JSON.parse(localStorage.getItem('ellis_leads') || '[]');
   leads.push({name: name, phone: phone, service: service, message: message, date: new Date().toString()});
