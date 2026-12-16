@@ -118,24 +118,51 @@ function bookNow(){
 
 <!-- VOICE WIDGET - VOICE ONLY -->
 <vapi-widget id="ellis-voice-widget"
-  public-key="PUT YOUR FULL c4fd6a50... KEY HERE"
-  assistant-id="c9a9e1eb-3a6e-49a2-bdbb-e5f2abedc2f1"
-  mode="voice"
-  title="TALK WITH AI - VOICE"
-  size="compact"
-  position="bottom-right"
+  public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4"
+assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137"
+mode="voice"
+position="bottom-right"
+theme="dark"
+base-color="#1e293b"
+accent-color="#d4af37"
+button-base-color="#d4af37"
+button-accent-color="#0b1220"
+title="Talk to Sarah"
+size="full"
+start-button-text="Start"
+end-button-text="End Call"
+voice-show-transcript="true"
+consent-required="true"
+consent-title="Allow microphone access to talk to Sarah"
+consent-content="By clicking Agree, you allow us to access your microphone and use your conversation for service and training."
+consent-storage-key="vapi_consent"
 ></vapi-widget>
 
-<!-- TEXT CHAT WIDGET - CHAT ONLY -->
-<vapi-widget id="ellis-chat-widget"
-  public-key="PUT YOUR FULL c4fd6a50... KEY HERE"
-  assistant-id="c9a9e1eb-3a6e-49a2-bdbb-e5f2abedc2f1"
-  mode="chat"
-  title="CHAT WITH AI - TEXT"
-  chat-first-message="Hey, how can I help you today?"
-  chat-placeholder="Type your message..."
-  size="compact"
-  position="bottom-right"
+<div id="vapiTextWidget">
+<vapi-widget
+id="ellis-text-widget"
+assistant-type="text"
+public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4"
+assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137"
+mode="chat"
+position="bottom-right"
+theme="dark"
+base-color="#1e293b"
+accent-color="#d4af37"
+button-base-color="#d4af37"
+button-accent-color="#0b1220"
+title="Text Sarah"
+size="full"
+start-button-text="Start Chat"
+end-button-text="End Chat"
+voice-show-transcript="true"
+consent-required="true"
+consent-title="Text Sarah - Ellis HVAC"
+consent-content="By clicking Agree, you allow us to use your conversation for service and training."
+consent-storage-key="vapi_consent"
 ></vapi-widget>
-<!-- ===== END ELLIS AI ===== -->
+</div>
+</script>
+</body>
+</html>
   
