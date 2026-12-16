@@ -10,15 +10,14 @@ body{background:#ffffff;color:#000000}
 header{background:#000000;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
 .logo{font-weight:900;font-size:20px;color:#fff}.logo span{color:#D4AF37}
 header a{background:#D4AF37;color:#000;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
-header a:active{background:#fff}
 .hero{background:#000000;color:#fff;padding:40px 18px;text-align:center;border-bottom:4px solid #D4AF37}
 .hero h1{font-size:32px;line-height:1.2}.hero h1 span{color:#D4AF37}
 .hero p{color:#e5e5e5;margin:14px 0}
 .btns{max-width:420px;margin:18px auto;display:flex;flex-direction:column;gap:10px}
-.btns button,.btns a{padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center;transition:0.2s}
-.b1{background:#D4AF37;color:#000}.b1:active{background:#000;color:#D4AF37;transform:scale(0.97)}
-.b2{background:#ffffff;color:#000;border:2px solid #D4AF37}.b2:active{background:#D4AF37;color:#000;transform:scale(0.97)}
-.b3{background:#000000;color:#D4AF37;border:2px solid #D4AF37}.b3:active{background:#D4AF37;color:#000;transform:scale(0.97)}
+.btns button,.btns a{padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
+.b1{background:#D4AF37;color:#000}.b1:active{transform:scale(0.97)}
+.b2{background:#ffffff;color:#000;border:2px solid #D4AF37}.b2:active{transform:scale(0.97)}
+.b3{background:#000000;color:#D4AF37;border:2px solid #D4AF37}.b3:active{transform:scale(0.97)}
 section{padding:28px 18px;max-width:900px;margin:auto}
 section h2{color:#000;border-left:5px solid #D4AF37;padding-left:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
@@ -27,7 +26,6 @@ section h2{color:#000;border-left:5px solid #D4AF37;padding-left:10px}
 .form{background:#ffffff;padding:18px;border-radius:12px;border:2px solid #000000;margin-top:14px}
 .form input,.form select,.form textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #000;border-radius:8px}
 .form button{width:100%;padding:14px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:800;font-size:16px}
-.form button:active{background:#000;color:#D4AF37}
 .review{background:#000000;color:#fff;padding:14px;border-radius:12px;margin-top:10px;border-left:5px solid #D4AF37}
 footer{background:#000000;color:#fff;padding:22px 18px;text-align:center;border-top:4px solid #D4AF37}
 footer a{color:#D4AF37}
@@ -46,7 +44,7 @@ footer a{color:#D4AF37}
 <button class="b2" onclick="openSarah(this)">💬 CHAT WITH SARAH</button>
 <a class="b3" href="tel:+14754228054">📞 CALL (475) 422-8054</a>
 </div>
-<p style="font-size:13px">No voicemail. No waiting. Sarah responds in seconds.</p>
+<p style="font-size:13px">No voicemail. No waiting. Sarah responds in seconds. Sarah will reply inside this page.</p>
 </div>
 
 <section>
@@ -91,11 +89,18 @@ footer a{color:#D4AF37}
 <p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p>
 </footer>
 
+<!-- SARAH IN-PAGE WIDGET - REPLIES INSIDE THIS PAGE, NO NEW TAB -->
+<vapi-widget public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4" assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137" mode="chat" theme="dark" base-bg-color="#000000" accent-color="#D4AF37" cta-button-text="TALK WITH SARAH" support-button-text="TALK WITH SARAH"></vapi-widget>
+<script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js"></script>
 <script>
-var SARAH_LINK="https://vapi.ai?demo=true&shareKey=c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4&assistantId=2c8f03d0-f774-4033-ad52-f9d9904f6137";
 function openSarah(btn){
 if(btn){btn.style.transform="scale(0.97)";setTimeout(function(){btn.style.transform="";},400);}
-window.open(SARAH_LINK,"_blank");
+var w=document.querySelector('vapi-widget');
+if(w){
+try{var b=w.shadowRoot.querySelector('button');if(b){b.click();return;}}catch(e){}
+try{w.click();return;}catch(e){}
+}
+alert("Please wait 3 seconds for Sarah to load, then tap again. Sarah will open inside this page.");
 }
 function book(e){
 e.preventDefault();
