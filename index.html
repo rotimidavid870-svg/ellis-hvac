@@ -13,6 +13,9 @@ header a{background:#D4AF37;color:#000;padding:9px 14px;border-radius:999px;text
 .hero{background:#000000;color:#fff;padding:40px 18px;text-align:center;border-bottom:4px solid #D4AF37}
 .hero h1{font-size:32px;line-height:1.2}.hero h1 span{color:#D4AF37}
 .hero p{color:#e5e5e5;margin:14px 0}
+.online{display:inline-flex;align-items:center;gap:8px;background:#1a1a1a;border:1px solid #D4AF37;padding:8px 14px;border-radius:999px;font-size:14px;font-weight:800;color:#fff}
+.dot{width:12px;height:12px;background:#22c55e;border-radius:50%;display:inline-block;animation:pulse 1.2s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(34,197,94,0.7)}70%{box-shadow:0 0 0 8px rgba(34,197,94,0)}100%{box-shadow:0 0 0 0 rgba(34,197,94,0)}}
 .btns{max-width:420px;margin:18px auto;display:flex;flex-direction:column;gap:10px}
 .btns button,.btns a{padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
 .b1{background:#D4AF37;color:#000}.b2{background:#fff;color:#000;border:2px solid #D4AF37}.b3{background:#000;color:#D4AF37;border:2px solid #D4AF37}
@@ -31,15 +34,16 @@ footer a{color:#D4AF37}
 <body>
 <header><div class="logo">ELLIS <span>HVAC</span></div><a href="tel:+14754228054">📞 (475) 422-8054</a></header>
 <div class="hero">
-<p style="color:#D4AF37;font-weight:800">⭐ 24/7 EMERGENCY SERVICE - SARAH IS ONLINE NOW</p>
+<div class="online"><span class="dot"></span> 🟢 SARAH IS ONLINE NOW • REPLIES IN SECONDS</div>
+<p style="color:#D4AF37;font-weight:800;margin-top:14px">⭐ 24/7 EMERGENCY SERVICE</p>
 <h1>Heating & Air Conditioning<br><span>Fixed Today.</span></h1>
-<p>Speak with Sarah, our AI assistant. She will book your repair, provide a quote, and dispatch a technician today.</p>
+<p>Speak with Sarah, our AI assistant. She is online now. She will book your repair, provide a quote, and dispatch a technician today.</p>
 <div class="btns">
 <button class="b1" onclick="openSarah()">🎤 TALK TO SARAH - VOICE</button>
-<button class="b2" onclick="openSarah()">💬 CHAT WITH SARAH</button>
+<button class="b2" onclick="openSarah()">💬 CHAT WITH SARAH - TYPE OR TALK</button>
 <a class="b3" href="tel:+14754228054">📞 CALL (475) 422-8054</a>
 </div>
-<p style="font-size:13px">No voicemail. No waiting. Sarah responds in seconds. Sarah will reply inside this page.</p>
+<p style="font-size:13px">🟢 Sarah is Online - Type or talk. Sarah will reply with text + voice inside this page.</p>
 </div>
 <section><h2>Our Services</h2><div class="grid">
 <div class="card"><h3>❄️ AC Repair</h3><p>Air conditioner not cooling? Same-day repair service.</p></div>
@@ -62,10 +66,10 @@ footer a{color:#D4AF37}
 <div class="review">⭐⭐⭐⭐⭐ <b>"Sarah booked my appointment in one minute, and the technician arrived the same day. My AC is cooling perfectly." - James, Bridgeport</b></div>
 <div class="review">⭐⭐⭐⭐⭐ <b>"My furnace stopped at midnight. Ellis responded immediately and repaired it that night." - Maria, New Haven</b></div></section>
 <section><h2>Why Choose Ellis HVAC?</h2>
-<p style="margin-top:10px;line-height:1.7;color:#333">✅ Same-day service<br>✅ Upfront, transparent pricing - no hidden charges<br>✅ Licensed and experienced technicians<br>✅ Sarah, our AI assistant, is available 24/7</p></section>
-<footer><h3>ELLIS <span style="color:#D4AF37">HVAC</span></h3><p style="margin:10px 0">📞 <a href="tel:+14754228054">(475) 422-8054</a></p><p>24/7 Heating & Air Conditioning Services</p><p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p></footer>
+<p style="margin-top:10px;line-height:1.7;color:#333">✅ Same-day service<br>✅ Upfront, transparent pricing - no hidden charges<br>✅ Licensed and experienced technicians<br>✅ Sarah, our AI assistant, is available 24/7 - Sarah is Online Now</p></section>
+<footer><h3>ELLIS <span style="color:#D4AF37">HVAC</span></h3><p style="margin:10px 0">📞 <a href="tel:+14754228054">(475) 422-8054</a></p><p>🟢 Sarah is Online Now - 24/7 Heating & Air Conditioning Services</p><p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p></footer>
 
-<!-- SARAH IN-PAGE WIDGET - CORRECT NEW SCRIPT -->
+<!-- SARAH - TYPE + TALK, SHE REPLIES WITH TEXT + VOICE -->
 <script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
 <vapi-widget public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4" assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137" mode="chat" theme="dark" base-bg-color="#000000" accent-color="#D4AF37" cta-button-text="TALK WITH SARAH" support-button-text="TALK WITH SARAH"></vapi-widget>
 
@@ -73,14 +77,8 @@ footer a{color:#D4AF37}
 function openSarah(){
   var w = document.querySelector('vapi-widget');
   if(!w){alert("Sarah is still loading, wait 3 seconds and tap again");return;}
-  // Try to click the widget's floating button inside its shadow DOM
-  try{
-    var btn = w.shadowRoot.querySelector('button');
-    if(btn){btn.click();return;}
-  }catch(e){}
-  try{w.click();return;}catch(e){}
-  // If widget already open, scroll to it
-  w.scrollIntoView({behavior:'smooth'});
+  try{var btn = w.shadowRoot.querySelector('button');if(btn){btn.click();return;}}catch(e){}
+  try{w.click();}catch(e){}
 }
 function book(e){
   e.preventDefault();
