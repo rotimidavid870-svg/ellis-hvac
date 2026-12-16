@@ -8,109 +8,89 @@
 *{margin:0;padding:0;box-sizing:border-box;font-family:Arial,sans-serif}
 body{background:#ffffff;color:#000000}
 header{background:#000000;color:#fff;padding:14px 18px;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0}
-.logo{font-weight:900;font-size:20px;color:#fff}.logo span{color:#D4AF37}
+.logo{font-weight:900;font-size:20px}.logo span{color:#D4AF37}
 header a{background:#D4AF37;color:#000;padding:9px 14px;border-radius:999px;text-decoration:none;font-weight:800;font-size:14px}
 .hero{background:#000000;color:#fff;padding:40px 18px;text-align:center;border-bottom:4px solid #D4AF37}
 .hero h1{font-size:32px;line-height:1.2}.hero h1 span{color:#D4AF37}
 .hero p{color:#e5e5e5;margin:14px 0}
 .btns{max-width:420px;margin:18px auto;display:flex;flex-direction:column;gap:10px}
 .btns button,.btns a{padding:15px;border:0;border-radius:12px;font-size:16px;font-weight:800;cursor:pointer;text-decoration:none;text-align:center}
-.b1{background:#D4AF37;color:#000}.b1:active{transform:scale(0.97)}
-.b2{background:#ffffff;color:#000;border:2px solid #D4AF37}.b2:active{transform:scale(0.97)}
-.b3{background:#000000;color:#D4AF37;border:2px solid #D4AF37}.b3:active{transform:scale(0.97)}
+.b1{background:#D4AF37;color:#000}.b2{background:#fff;color:#000;border:2px solid #D4AF37}.b3{background:#000;color:#D4AF37;border:2px solid #D4AF37}
 section{padding:28px 18px;max-width:900px;margin:auto}
-section h2{color:#000;border-left:5px solid #D4AF37;padding-left:10px}
+section h2{border-left:5px solid #D4AF37;padding-left:10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
-.card{background:#ffffff;padding:16px;border-radius:12px;border:2px solid #000000}
-.card h3{color:#000;margin-bottom:5px}.card p{font-size:14px;color:#333}
-.form{background:#ffffff;padding:18px;border-radius:12px;border:2px solid #000000;margin-top:14px}
+.card{padding:16px;border-radius:12px;border:2px solid #000}.card p{font-size:14px;color:#333}
+.form{padding:18px;border-radius:12px;border:2px solid #000;margin-top:14px}
 .form input,.form select,.form textarea{width:100%;padding:12px;margin:7px 0;border:1px solid #000;border-radius:8px}
 .form button{width:100%;padding:14px;background:#D4AF37;color:#000;border:0;border-radius:10px;font-weight:800;font-size:16px}
-.review{background:#000000;color:#fff;padding:14px;border-radius:12px;margin-top:10px;border-left:5px solid #D4AF37}
-footer{background:#000000;color:#fff;padding:22px 18px;text-align:center;border-top:4px solid #D4AF37}
+.review{background:#000;color:#fff;padding:14px;border-radius:12px;margin-top:10px;border-left:5px solid #D4AF37}
+footer{background:#000;color:#fff;padding:22px 18px;text-align:center;border-top:4px solid #D4AF37}
 footer a{color:#D4AF37}
 </style>
 </head>
 <body>
-
 <header><div class="logo">ELLIS <span>HVAC</span></div><a href="tel:+14754228054">📞 (475) 422-8054</a></header>
-
 <div class="hero">
 <p style="color:#D4AF37;font-weight:800">⭐ 24/7 EMERGENCY SERVICE - SARAH IS ONLINE NOW</p>
 <h1>Heating & Air Conditioning<br><span>Fixed Today.</span></h1>
 <p>Speak with Sarah, our AI assistant. She will book your repair, provide a quote, and dispatch a technician today.</p>
 <div class="btns">
-<button class="b1" onclick="openSarah(this)">🎤 TALK TO SARAH - VOICE</button>
-<button class="b2" onclick="openSarah(this)">💬 CHAT WITH SARAH</button>
+<button class="b1" onclick="openSarah()">🎤 TALK TO SARAH - VOICE</button>
+<button class="b2" onclick="openSarah()">💬 CHAT WITH SARAH</button>
 <a class="b3" href="tel:+14754228054">📞 CALL (475) 422-8054</a>
 </div>
 <p style="font-size:13px">No voicemail. No waiting. Sarah responds in seconds. Sarah will reply inside this page.</p>
 </div>
-
-<section>
-<h2>Our Services</h2>
-<div class="grid">
+<section><h2>Our Services</h2><div class="grid">
 <div class="card"><h3>❄️ AC Repair</h3><p>Air conditioner not cooling? Same-day repair service.</p></div>
 <div class="card"><h3>🔥 Heating Repair</h3><p>Furnace, boiler, and heat pump repair.</p></div>
 <div class="card"><h3>🛠️ Installation</h3><p>New air conditioning and heating system installation.</p></div>
 <div class="card"><h3>🧹 Maintenance</h3><p>Annual tune-up to prevent breakdowns.</p></div>
 <div class="card"><h3>🚨 24/7 Emergency</h3><p>Available nights, weekends, and holidays.</p></div>
 <div class="card"><h3>💨 Indoor Air Quality</h3><p>Cleaner, healthier air for your family.</p></div>
-</div>
-</section>
-
-<section>
-<h2>Book Your Service Online</h2>
+</div></section>
+<section><h2>Book Your Service Online</h2>
 <form class="form" onsubmit="book(event)">
 <input id="name" placeholder="Your Full Name" required>
 <input id="phone" placeholder="Your Phone Number" required>
 <select id="service"><option>AC Repair</option><option>Heating Repair</option><option>Installation</option><option>Maintenance</option><option>Emergency Service</option></select>
 <textarea id="msg" placeholder="Describe the issue - Example: My AC is blowing warm air"></textarea>
 <button type="submit">📩 SUBMIT BOOKING REQUEST</button>
-<p id="done" style="margin-top:10px;color:#000;font-weight:700"></p>
-</form>
-</section>
-
-<section>
-<h2>What Our Customers Say</h2>
+<p id="done" style="margin-top:10px;font-weight:700"></p>
+</form></section>
+<section><h2>What Our Customers Say</h2>
 <div class="review">⭐⭐⭐⭐⭐ <b>"Sarah booked my appointment in one minute, and the technician arrived the same day. My AC is cooling perfectly." - James, Bridgeport</b></div>
-<div class="review">⭐⭐⭐⭐⭐ <b>"My furnace stopped at midnight. Ellis responded immediately and repaired it that night." - Maria, New Haven</b></div>
-</section>
+<div class="review">⭐⭐⭐⭐⭐ <b>"My furnace stopped at midnight. Ellis responded immediately and repaired it that night." - Maria, New Haven</b></div></section>
+<section><h2>Why Choose Ellis HVAC?</h2>
+<p style="margin-top:10px;line-height:1.7;color:#333">✅ Same-day service<br>✅ Upfront, transparent pricing - no hidden charges<br>✅ Licensed and experienced technicians<br>✅ Sarah, our AI assistant, is available 24/7</p></section>
+<footer><h3>ELLIS <span style="color:#D4AF37">HVAC</span></h3><p style="margin:10px 0">📞 <a href="tel:+14754228054">(475) 422-8054</a></p><p>24/7 Heating & Air Conditioning Services</p><p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p></footer>
 
-<section>
-<h2>Why Choose Ellis HVAC?</h2>
-<p style="margin-top:10px;line-height:1.7;color:#333">✅ Same-day service<br>✅ Upfront, transparent pricing - no hidden charges<br>✅ Licensed and experienced technicians<br>✅ Sarah, our AI assistant, is available 24/7</p>
-</section>
-
-<footer>
-<h3 style="color:#fff">ELLIS <span style="color:#D4AF37">HVAC</span></h3>
-<p style="margin:10px 0">📞 <a href="tel:+14754228054">(475) 422-8054</a></p>
-<p>24/7 Heating & Air Conditioning Services</p>
-<p style="font-size:12px;margin-top:8px">© 2026 Ellis HVAC. All rights reserved.</p>
-</footer>
-
-<!-- SARAH IN-PAGE WIDGET - REPLIES INSIDE THIS PAGE, NO NEW TAB -->
+<!-- SARAH IN-PAGE WIDGET - CORRECT NEW SCRIPT -->
+<script src="https://unpkg.com/@vapi-ai/client-sdk-react/dist/embed/widget.umd.js" async type="text/javascript"></script>
 <vapi-widget public-key="c4fd6a50-5e9e-4c35-a6e0-c5c0d20dc8f4" assistant-id="2c8f03d0-f774-4033-ad52-f9d9904f6137" mode="chat" theme="dark" base-bg-color="#000000" accent-color="#D4AF37" cta-button-text="TALK WITH SARAH" support-button-text="TALK WITH SARAH"></vapi-widget>
-<script src="https://cdn.jsdelivr.net/gh/VapiAI/html-script-tag@latest/dist/assets/index.js"></script>
+
 <script>
-function openSarah(btn){
-if(btn){btn.style.transform="scale(0.97)";setTimeout(function(){btn.style.transform="";},400);}
-var w=document.querySelector('vapi-widget');
-if(w){
-try{var b=w.shadowRoot.querySelector('button');if(b){b.click();return;}}catch(e){}
-try{w.click();return;}catch(e){}
-}
-alert("Please wait 3 seconds for Sarah to load, then tap again. Sarah will open inside this page.");
+function openSarah(){
+  var w = document.querySelector('vapi-widget');
+  if(!w){alert("Sarah is still loading, wait 3 seconds and tap again");return;}
+  // Try to click the widget's floating button inside its shadow DOM
+  try{
+    var btn = w.shadowRoot.querySelector('button');
+    if(btn){btn.click();return;}
+  }catch(e){}
+  try{w.click();return;}catch(e){}
+  // If widget already open, scroll to it
+  w.scrollIntoView({behavior:'smooth'});
 }
 function book(e){
-e.preventDefault();
-var n=document.getElementById('name').value;
-var p=document.getElementById('phone').value;
-var s=document.getElementById('service').value;
-var m=document.getElementById('msg').value;
-var text="New Ellis HVAC Booking%0AName: "+encodeURIComponent(n)+"%0APhone: "+encodeURIComponent(p)+"%0AService: "+encodeURIComponent(s)+"%0AMessage: "+encodeURIComponent(m);
-window.open("https://wa.me/14754228054?text="+text,"_blank");
-document.getElementById('done').innerText="Thank you, "+n+"! Your booking request has been prepared. Please press Send in WhatsApp to complete it.";
+  e.preventDefault();
+  var n=document.getElementById('name').value;
+  var p=document.getElementById('phone').value;
+  var s=document.getElementById('service').value;
+  var m=document.getElementById('msg').value;
+  var text="New Ellis HVAC Booking%0AName: "+encodeURIComponent(n)+"%0APhone: "+encodeURIComponent(p)+"%0AService: "+encodeURIComponent(s)+"%0AMessage: "+encodeURIComponent(m);
+  window.open("https://wa.me/14754228054?text="+text,"_blank");
+  document.getElementById('done').innerText="Thank you, "+n+"! Your booking request has been prepared. Please press Send in WhatsApp to complete it.";
 }
 </script>
 </body>
